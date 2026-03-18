@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hash</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<h1>🔑 Tabla Hash</h1>
+
+<div class="card">
+  <button onclick="ejecutarHash()">Ejecutar</button>
+  <pre id="resultado"></pre>
+</div>
+
+<a href="../index.html">⬅ Volver</a>
+
+<script type="module">
+import { Hash } from '../Estructuras-Datos/Hash.js';
+
+window.ejecutarHash = () => {
+  const hash = new Hash();
+  hash.insertar("x", 10);
+  hash.insertar("y", 20);
+  hash.insertar("z", 30);
+
+  document.getElementById("resultado").innerText =
+    JSON.stringify(hash.obtener(), null, 2);
+};
+</script>
+
+</body>
+</html>

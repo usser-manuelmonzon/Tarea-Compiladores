@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<h1>📋 Lista</h1>
+
+<div class="card">
+  <button onclick="ejecutarLista()">Ejecutar</button>
+  <pre id="resultado"></pre>
+</div>
+
+<a href="../index.html">⬅ Volver</a>
+
+<script type="module">
+import { Lista } from '../Estructuras-Datos/Lista.js';
+
+window.ejecutarLista = () => {
+  const lista = new Lista();
+  lista.agregar("int");
+  lista.agregar("x");
+  lista.agregar("=");
+
+  document.getElementById("resultado").innerText =
+    JSON.stringify(lista.obtener(), null, 2);
+};
+</script>
+
+</body>
+</html>

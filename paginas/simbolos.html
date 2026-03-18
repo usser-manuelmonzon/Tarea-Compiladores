@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Símbolos</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<h1>📑 Tabla de Símbolos</h1>
+
+<div class="card">
+  <button onclick="ejecutarSimbolos()">Ejecutar</button>
+  <pre id="resultado"></pre>
+</div>
+
+<a href="../index.html">⬅ Volver</a>
+
+<script type="module">
+import { TablaSimbolos } from '../Estructuras-Datos/TablaSimbolos.js';
+
+window.ejecutarSimbolos = () => {
+  const ts = new TablaSimbolos();
+  ts.insertar("x", "int", 10);
+  ts.insertar("y", "float", 20.5);
+  ts.insertar("x", "int", 50); // error
+
+  document.getElementById("resultado").innerText =
+    JSON.stringify(ts.obtener(), null, 2);
+};
+</script>
+
+</body>
+</html>

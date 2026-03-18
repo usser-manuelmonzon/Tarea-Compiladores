@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla Compacta</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<h1>📦 Tabla Compacta</h1>
+
+<div class="card">
+  <button onclick="ejecutarTablaCompacta()">Ejecutar</button>
+  <pre id="resultado"></pre>
+</div>
+
+<a href="../index.html">⬅ Volver</a>
+
+<script type="module">
+import { TablaCompacta } from '../Estructuras-Datos/TablaCompacta.js';
+
+window.ejecutarTablaCompacta = () => {
+  const tc = new TablaCompacta();
+  tc.agregar(1, "if");
+  tc.agregar(2, "while");
+
+  document.getElementById("resultado").innerText =
+    JSON.stringify(tc.obtener(), null, 2);
+};
+</script>
+
+</body>
+</html>
